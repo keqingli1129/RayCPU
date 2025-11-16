@@ -1,4 +1,6 @@
 import torch
+import os
+import multiprocessing
 def get_device():
     return "cuda" if torch.cuda.is_available() else "cpu"
 def main():
@@ -10,5 +12,7 @@ def main():
     # else:
     #     print("CUDA is not available.")
     print(get_device())
+    print(os.cpu_count())
+    print(multiprocessing.cpu_count())
 if __name__ == "__main__":
     main()
